@@ -1,4 +1,4 @@
-*.bat text eol=crlf
+*.bat -text
 *.py text eol=lf
 *.exe binary
 *.png binary

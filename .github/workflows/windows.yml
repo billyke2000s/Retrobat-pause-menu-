@@ -10,8 +10,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt
@@ -29,7 +29,7 @@ jobs:
       - name: Install test with the new build
         shell: powershell
         run: ./tests/windows_install_test.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: RetroPauseMenu
