@@ -1,0 +1,13 @@
+# made on each PC, may hold personal game names and paths
+*.log
+*.log.*
+es_overrides.json
+thumbs/
+# build leftovers
+.venv/
+build/
+dist/
+__pycache__/
+*.spec
+*.bak*
+shots/

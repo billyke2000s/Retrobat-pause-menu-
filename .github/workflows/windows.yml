@@ -1,0 +1,38 @@
+name: Windows build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - name: Logic tests
+        run: python -W ignore test_pausemenu.py
+      - name: Install test with the .exe in the repo
+        shell: powershell
+        run: |
+          if (Test-Path RetroPauseMenu.exe) { ./tests/windows_install_test.ps1 } else { 'No .exe in the repo yet' }
+      - name: Build
+        shell: cmd
+        env:
+          PAUSEMENU_NOPAUSE: '1'
+        run: call build.bat
+      - name: Install test with the new build
+        shell: powershell
+        run: ./tests/windows_install_test.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RetroPauseMenu
+          path: |
+            RetroPauseMenu.exe
+            shots/

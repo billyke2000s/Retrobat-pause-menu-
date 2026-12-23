@@ -1,0 +1,9 @@
+{
+  "open_buttons": ["BACK"],
+  "hold_ms": 2000,
+  "keyboard_key": "F10",
+  "retroarch_port": 55355,
+  "volume_step": 5,
+  "retrobat_root": "",
+  "never_suspend": []
+}
