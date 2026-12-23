@@ -7,8 +7,8 @@ A simple pause menu for [RetroBat](https://www.retrobat.org/) on Windows. In any
 
 ## Install
 
-1. Click **Code > Download ZIP** above and unzip it.
-2. Put the folder **inside your RetroBat folder**, next to `emulationstation`, `emulators` and `roms`:
+1. Download **`PauseMenu.zip`** from the [latest release](../../releases/latest) and unzip it.
+2. Put the `PauseMenu` folder **inside your RetroBat folder**, next to `emulationstation`, `emulators` and `roms`:
    ```
    RetroBat\
      emulationstation\
